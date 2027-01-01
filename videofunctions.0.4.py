@@ -247,9 +247,9 @@ def cut_video_precise_in(input_file, start, end, output_file):
 
     duration = to_seconds(end) - to_seconds(start)
 
-    print(f"DEBUG: Start = {start}")
-    print(f"DEBUG: End = {end}")
-    print(f"DEBUG: Duration = {duration} seconds")
+    #print(f"DEBUG: Start = {start}")
+    #print(f"DEBUG: End = {end}")
+    #print(f"DEBUG: Duration = {duration} seconds")
 
     command = [
         "ffmpeg",
@@ -291,6 +291,35 @@ def join_videos(video1,video2,joinedvideo):
 
         # Execute
         subprocess.run(command, check=True)
+
+    finally:
+        os.remove(LIST)
+
+    print(f"Created: {joinedvideo}")
+# ==================================================================== #
+def join_videos_in(video1,video2,joinedvideo):
+
+    # Create a temporary input list
+    with tempfile.NamedTemporaryFile(
+        mode="w", suffix=".txt", delete=False
+    ) as file:
+        LIST = file.name
+        file.write(f"file '{os.path.abspath(video1)}'\n")
+        file.write(f"file '{os.path.abspath(video2)}'\n")
+
+    try:
+        command = [
+            "ffmpeg",
+            "-f", "concat",
+            "-safe", "0",
+            "-i", LIST,
+            "-c", "copy",
+            joinedvideo
+        ]
+
+        # Execute
+        run_ffmpeg(command)
+        #subprocess.run(command, check=True)
 
     finally:
         os.remove(LIST)
