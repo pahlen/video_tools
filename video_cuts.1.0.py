@@ -1,7 +1,7 @@
 import subprocess
 import os
 from videofunctions_testing import (
-    cut_video, cut_video_precise, join_videos, 
+    cut_video, join_videos, 
     run_ffmpeg, cut_video_in, avoid_overwrite, 
     validate_cutsection, to_seconds
 )
@@ -30,7 +30,7 @@ def main():
 
     if end:
         try:
-            validate_cutsection(start,end)
+            validate_cutsection(input_file, start, end)
         except ValueError as error:
             print(f"Error: {error}")
             return
