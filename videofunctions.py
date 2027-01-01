@@ -38,6 +38,23 @@ def avoid_overwrite(filename):
 import subprocess
 
 # ==================================================================== #
+# #    video_duration = ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 input.mp4
+def get_video_duration(input_file):
+    result = subprocess.run(
+        [
+            "ffprobe",
+            "-v", "error",
+            "-show_entries", "format=duration",
+            "-of", "default=noprint_wrappers=1:nokey=1",
+            input_file
+        ],
+        capture_output=True,
+        text=True,
+        check=True
+    )
+    return float(result.stdout.strip())
+
+# ==================================================================== #
 # time input format validation. 
 # used originally for video_download.1.0.py, for yt-dlp input.
 def validate_section(section):
@@ -95,7 +112,7 @@ def to_seconds(timestamp):
 
 # ==================================================================== #
 # time input format validation. based o validate_section()
-def validate_cutsection(start,end):
+def validate_cutsection(input_file, start, end):
 
 #    section=f"{start}-{end}"
 
@@ -110,6 +127,14 @@ def validate_cutsection(start,end):
 
     start_seconds = to_seconds(start)
     end_seconds = to_seconds(end)
+
+    video_duration=get_video_duration(input_file)
+
+    if end_seconds > video_duration:
+        raise ValueError(
+            f"End time exceeds video duration "
+            f"({video_duration:.2f}s)."
+        )
 
     print(f"DEBUG: Start = {start_seconds}s, End = {end_seconds}s")
 
@@ -220,17 +245,16 @@ def cut_video_precise(inputfile, start, end, outputfile):
 # ==================================================================== #
 def cut_video_precise_in(input_file, start, end, output_file):
 
-    # Convert timestamps to seconds
-    def to_seconds(timestamp):
-        h, m, s = timestamp.split(":")
-        return int(h) * 3600 + int(m) * 60 + float(s)
-
     duration = to_seconds(end) - to_seconds(start)
+
+    #print(f"DEBUG: Start = {start}")
+    #print(f"DEBUG: End = {end}")
+    #print(f"DEBUG: Duration = {duration} seconds")
 
     command = [
         "ffmpeg",
-        "-ss", start,
         "-i", input_file,
+        "-ss", start,
         "-t", str(duration),
         "-c:v", "libx264",
         "-crf", "18",
@@ -267,6 +291,35 @@ def join_videos(video1,video2,joinedvideo):
 
         # Execute
         subprocess.run(command, check=True)
+
+    finally:
+        os.remove(LIST)
+
+    print(f"Created: {joinedvideo}")
+# ==================================================================== #
+def join_videos_in(video1,video2,joinedvideo):
+
+    # Create a temporary input list
+    with tempfile.NamedTemporaryFile(
+        mode="w", suffix=".txt", delete=False
+    ) as file:
+        LIST = file.name
+        file.write(f"file '{os.path.abspath(video1)}'\n")
+        file.write(f"file '{os.path.abspath(video2)}'\n")
+
+    try:
+        command = [
+            "ffmpeg",
+            "-f", "concat",
+            "-safe", "0",
+            "-i", LIST,
+            "-c", "copy",
+            joinedvideo
+        ]
+
+        # Execute
+        run_ffmpeg(command)
+        #subprocess.run(command, check=True)
 
     finally:
         os.remove(LIST)

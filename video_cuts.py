@@ -1,41 +1,42 @@
 import subprocess
 import os
-
-def run_ffmpeg(command):
-    try:
-        subprocess.run(command, check=True)
-        print("Operation completed successfully.")
-
-    except subprocess.CalledProcessError:
-        print("FFmpeg processing failed.")
-
-    except FileNotFoundError:
-        print("FFmpeg was not found.")
-
-
-def cut_video(input_file, start, end, output_file):
-
-    command = [
-        "ffmpeg",
-        "-i", input_file,
-        "-ss", start,
-        "-to", end,
-        "-c", "copy",
-        output_file
-    ]
-
-    run_ffmpeg(command)
-
+from videofunctions_testing import (
+    cut_video, join_videos, 
+    run_ffmpeg, cut_video_in, avoid_overwrite, 
+    validate_cutsection, to_seconds
+)
 
 def main():
 
     input_file = input("Input video: ").strip()
-    output_file = input("Output video: ").strip()
+    #output_file = input("Output video: ").strip()
 
-    start = input("Start time: ").strip()
-    end = input("End time: ").strip()
+    # Ask for the output filename (optional)
+    output_file = input(
+        "Enter output filename (leave blank for automatic name): "
+    ).strip()
 
-    cut_video(input_file, start, end, output_file)
+    if not output_file:
+        name, extension = os.path.splitext(input_file)
+        output_file = name + "_cut" + extension
+    elif not output_file.lower().endswith(".mp4"):
+        output_file += ".mp4"
+
+    # Avoid overwriting an existing file
+    output_file = avoid_overwrite(output_file)
+
+    start = input("Start time (SS, MM:SS or HH:MM:SS): ").strip()
+    end   = input("End time (SS, MM:SS or HH:MM:SS): ").strip()
+
+    if end:
+        try:
+            validate_cutsection(input_file, start, end)
+        except ValueError as error:
+            print(f"Error: {error}")
+            return
+
+
+    cut_video_in(input_file, start, end, output_file)
 
 
 if __name__ == "__main__":
