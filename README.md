@@ -1,4 +1,12 @@
-VIDEO TOOLS PROJECT — RESTART PROMPT
+VIDEO TOOLS PROJECT
+
+* Download a YouTube video (us yt-dlp) with video_download.py . v1.0 works. prompts to input url, output_name (opt.), start and end times (opt), resolution (opt.)
+* Cut an mp4 video: video_cuts.py and video_cuts_precise.py . prompts input and output files, start and end times for cut. Eventually also resolution.
+* videofunctions.py neeeded for the above.
+* cutandjoin.0.1.py: template, need modify names of files and times. Use basic cut and join functions. Could update. Does not do checks of consistency.
+* older functions (now in videofunctions.py) cutting.0.1.py, joining.0.1.py
+
+RESTART PROMPT (for AI help)
 
 ## Environment and requirements
 
@@ -8,6 +16,8 @@ VIDEO TOOLS PROJECT — RESTART PROMPT
 - Python: 3.11.18
 - Environment manager: Conda / Mamba
 - Environment name: `video-tools`
+
+see video_tools.yml to set the environment.
 
 ### External programs
 
@@ -31,14 +41,9 @@ yt-dlp --version
 
 The project currently uses Python's standard library. No additional Python packages are required.
 
-
-
 INTENT
 I want to continue developing a small collection of Python tools for
 editing and inspecting local MP4 files with FFmpeg and ffprobe.
-
-Please use this prompt as the project context and continue incrementally
-from the current state. Keep the approach simple and practical.
 
 PROJECT PHILOSOPHY - Start from scratch rather than translating old Bash
 scripts. - Use Python’s standard library wherever possible. - Use
