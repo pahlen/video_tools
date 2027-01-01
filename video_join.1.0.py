@@ -1,8 +1,8 @@
 import subprocess
 import os
-from videofunctions_testing import (
-    cut_video, join_videos_in, 
-    run_ffmpeg, cut_video_in, avoid_overwrite, 
+from videofunctions import (
+    join_videos_in, 
+    run_ffmpeg, avoid_overwrite, 
     validate_cutsection, to_seconds
 )
 

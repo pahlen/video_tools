@@ -1,15 +1,18 @@
 import subprocess
 import os
-from videofunctions_testing import (
-    cut_video, join_videos, 
+from videofunctions import (
     run_ffmpeg, cut_video_in, avoid_overwrite, 
     validate_cutsection, to_seconds
 )
 
 def main():
 
+    print("\t Select a section of an mp4 video.\
+    \n\t Do not write filenames with quotation marks.\
+    \n\t If you need reencoding use video_cuts_precise instead.\n")
+
     input_file = input("Input video: ").strip()
-    #output_file = input("Output video: ").strip()
+    #print(repr(input_file))  #debugging
 
     # Ask for the output filename (optional)
     output_file = input(

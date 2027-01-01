@@ -1,15 +1,17 @@
 import subprocess
 import os
-from videofunctions_testing import (
-    cut_video, cut_video_precise, join_videos, 
-    run_ffmpeg, cut_video_in, avoid_overwrite, 
+from videofunctions import (
+    run_ffmpeg, cut_video_precise_in, avoid_overwrite, 
     validate_cutsection, to_seconds
 )
 
 def main():
 
+    print("\t Select a section of an mp4 video.\
+    \n\t Do not write filenames with quotation marks.\
+    \n\t If you do not need reencoding use video_cuts instead.\n")
+
     input_file = input("Input video: ").strip()
-    #output_file = input("Output video: ").strip()
 
     # Ask for the output filename (optional)
     output_file = input(
@@ -30,14 +32,12 @@ def main():
 
     if end:
         try:
-            validate_cutsection(start,end)
+            validate_cutsection(input_file, start, end)
         except ValueError as error:
             print(f"Error: {error}")
             return
 
-
-    cut_video_in(input_file, start, end, output_file)
-
+    cut_video_precise_in(input_file, start, end, output_file)
 
 if __name__ == "__main__":
     main()

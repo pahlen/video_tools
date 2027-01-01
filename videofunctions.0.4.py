@@ -243,13 +243,10 @@ def cut_video_precise(inputfile, start, end, outputfile):
     print(f"Created: {outputfile}")
 
 # ==================================================================== #
+#def cut_video_precise_in(input_file, start, end, output_file, resolution=None):
 def cut_video_precise_in(input_file, start, end, output_file):
 
     duration = to_seconds(end) - to_seconds(start)
-
-    #print(f"DEBUG: Start = {start}")
-    #print(f"DEBUG: End = {end}")
-    #print(f"DEBUG: Duration = {duration} seconds")
 
     command = [
         "ffmpeg",
@@ -325,3 +322,26 @@ def join_videos_in(video1,video2,joinedvideo):
         os.remove(LIST)
 
     print(f"Created: {joinedvideo}")
+
+
+# ==================================================================== #
+#resize_video("input.mp4", "output.mp4", 1280)
+# ==================================================================== #
+def resize_video(input_file, output_file, width, height=-2):
+
+    command = [
+        "ffmpeg",
+        "-i", input_file,
+        "-vf", f"scale={width}:{height}",
+        "-c:v", "libx264",
+        "-crf", "18",
+        "-preset", "medium",
+        "-c:a", "aac",
+        "-b:a", "192k",
+        output_file
+    ]
+
+    run_ffmpeg(command)
+    print(f"Created: {output_file}")
+
+# use avoid_overwrite()
