@@ -1,5 +1,39 @@
 VIDEO TOOLS PROJECT — RESTART PROMPT
 
+## Environment and requirements
+
+### Development environment
+
+- Operating system: Linux
+- Python: 3.11.18
+- Environment manager: Conda / Mamba
+- Environment name: `video-tools`
+
+### External programs
+
+Installed in the Conda environment:
+
+- FFmpeg (including ffprobe)
+- yt-dlp
+
+These programs are used from Python through `subprocess` and should be available in the environment's PATH.
+
+Check installation with:
+
+```bash
+python --version
+ffmpeg -version
+ffprobe -version
+yt-dlp --version
+```
+
+### Python dependencies
+
+The project currently uses Python's standard library. No additional Python packages are required.
+
+
+
+INTENT
 I want to continue developing a small collection of Python tools for
 editing and inspecting local MP4 files with FFmpeg and ffprobe.
 
@@ -152,3 +186,6 @@ Build on what already works.
 Start by discussing the choice between an editable template and
 operation-specific command-line arguments. Then proceed one small step
 at a time.
+
+
+
