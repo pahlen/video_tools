@@ -38,7 +38,8 @@ def avoid_overwrite(filename):
 import subprocess
 
 # ==================================================================== #
-# time input format validation. used originally for video_download.1.0.py
+# time input format validation. 
+# used originally for video_download.1.0.py, for yt-dlp input.
 def validate_section(section):
 
     if section.count("-") != 1:
@@ -78,6 +79,42 @@ def validate_section(section):
         raise ValueError(
             "End time must be greater than start time."
         )
+
+    return True
+
+# ==================================================================== #
+def to_seconds(timestamp):
+    parts = [int(x) for x in timestamp.split(":")]
+
+    if len(parts) == 1:
+        return parts[0]
+    elif len(parts) == 2:
+        return parts[0] * 60 + parts[1]
+    else:
+        return parts[0] * 3600 + parts[1] * 60 + parts[2]
+
+# ==================================================================== #
+# time input format validation. based o validate_section()
+def validate_cutsection(start,end):
+
+#    section=f"{start}-{end}"
+
+    pattern = r"^\d+(?::[0-5]?\d){0,2}$"
+
+    for timestamp in (start, end):
+        if not re.fullmatch(pattern, timestamp):
+            raise ValueError(
+                f"Invalid timestamp: '{timestamp}'. "
+                "Use SS, MM:SS or HH:MM:SS."
+            )
+
+    start_seconds = to_seconds(start)
+    end_seconds = to_seconds(end)
+
+    print(f"DEBUG: Start = {start_seconds}s, End = {end_seconds}s")
+
+    if end_seconds <= start_seconds:
+        raise ValueError("End time must be greater than start time.")
 
     return True
 
@@ -126,11 +163,13 @@ def cut_video(inputfile, start, end, outputfile):
 # ==================================================================== #
 def cut_video_in(input_file, start, end, output_file):
 
+    duration = to_seconds(end) - to_seconds(start)
+
     command = [
         "ffmpeg",
         "-ss", start,
         "-i", input_file,
-        "-to", end,
+        "-t", str(duration),
         "-c", "copy",
         output_file
     ]
@@ -138,6 +177,8 @@ def cut_video_in(input_file, start, end, output_file):
     run_ffmpeg(command)
 
     print(f"Created: {output_file}")
+
+
 
 # ==================================================================== #
 # replace -c copy to make it smoother. corrects slightly misplaced cuts
