@@ -192,5 +192,19 @@ Start by discussing the choice between an editable template and
 operation-specific command-line arguments. Then proceed one small step
 at a time.
 
+# ------------------------------------------------------------------------------
 
+videofunctions.py
+    inspect_video()
+    cut_video()
+    join_video()
+    resize_video()
+    change_speed()
+    mute_audio()
+    remove_audio()
+    extract_audio()
 
+ask the user what to do and collect the necessary parameters.
+ 
++ fade to black , iris from/out to black, 
+or crossfade
